@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Asset Tracker{% endblock %}</title>
+  <style>
+    :root { --fg:#1a1a1a; --muted:#666; --line:#e2e2e2; --bg:#fafafa; --accent:#2563eb; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin:0; color:var(--fg); background:var(--bg); }
+    header { background:#fff; border-bottom:1px solid var(--line); padding:12px 24px; display:flex; gap:20px; align-items:center; }
+    header a { text-decoration:none; color:var(--fg); font-weight:500; }
+    header a.brand { font-weight:700; }
+    main { max-width:1000px; margin:24px auto; padding:0 24px; }
+    table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); }
+    th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); font-size:14px; }
+    th { background:#f4f4f4; }
+    .cards { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:24px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 20px; min-width:140px; }
+    .card .n { font-size:28px; font-weight:700; }
+    .card .l { color:var(--muted); font-size:13px; }
+    input, select, textarea { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; width:100%; }
+    label { display:block; margin:12px 0 4px; font-size:14px; font-weight:500; }
+    button, .btn { background:var(--accent); color:#fff; border:0; padding:8px 16px; border-radius:6px; cursor:pointer; text-decoration:none; display:inline-block; font-size:14px; }
+    .btn.secondary { background:#fff; color:var(--fg); border:1px solid var(--line); }
+    .row-actions a { margin-right:8px; font-size:13px; }
+    .danger { color:#dc2626; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Asset Tracker</a>
+    <a href="/assets">Assets</a>
+    <a href="/assets/new">Add</a>
+    <a href="/export.csv">Export CSV</a>
+  </header>
+  <main>{% block body %}{% endblock %}</main>
+  <script>window.API_TOKEN = "{{ token }}";</script>
+  {% block script %}{% endblock %}
+</body>
+</html>

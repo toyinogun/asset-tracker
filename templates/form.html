@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if asset else "Add" }} asset · Asset Tracker{% endblock %}
+{% block body %}
+<h1>{{ "Edit" if asset else "Add" }} asset</h1>
+<form id="f" style="max-width:520px;">
+  <label>Kind</label>
+  <select name="kind">
+    <option value="laptop" {{ "selected" if asset and asset.kind == "laptop" }}>laptop</option>
+    <option value="license" {{ "selected" if asset and asset.kind == "license" }}>license</option>
+  </select>
+
+  <label>Name</label>
+  <input name="name" required value="{{ asset.name if asset else '' }}">
+
+  <label>Identifier (serial / license key)</label>
+  <input name="identifier" required value="{{ asset.identifier if asset else '' }}">
+
+  <label>Assigned to</label>
+  <input name="assigned_to" value="{{ asset.assigned_to if asset else '' }}">
+
+  <label>Status</label>
+  <input name="status" value="{{ asset.status if asset else 'available' }}">
+
+  <label>Notes</label>
+  <textarea name="notes" rows="3">{{ asset.notes if asset else '' }}</textarea>
+
+  <p style="margin-top:16px;">
+    <button type="submit">Save</button>
+    <a class="btn secondary" href="/assets">Cancel</a>
+  </p>
+  <p id="err" style="color:#dc2626;"></p>
+</form>
+{% endblock %}
+{% block script %}
+<script>
+const assetId = {{ asset.id if asset else "null" }};
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  const res = await fetch(assetId ? "/api/assets/" + assetId : "/api/assets", {
+    method: assetId ? "PUT" : "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + window.API_TOKEN,
+    },
+    body: JSON.stringify(data),
+  });
+  if (res.ok) {
+    window.location = "/assets";
+  } else {
+    const body = await res.json().catch(() => ({}));
+    document.getElementById("err").textContent =
+      "Save failed (" + res.status + "): " + JSON.stringify(body.detail || body);
+  }
+});
+</script>
+{% endblock %}

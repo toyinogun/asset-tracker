@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Assets · Asset Tracker{% endblock %}
+{% block body %}
+<h1>Assets</h1>
+<form method="get" action="/assets" style="display:flex; gap:8px; margin-bottom:16px; max-width:420px;">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search name, identifier, assignee…">
+  <button type="submit">Search</button>
+  <a class="btn secondary" href="/assets/new">Add</a>
+</form>
+
+<table>
+  <tr><th>Kind</th><th>Name</th><th>Identifier</th><th>Assigned to</th><th>Status</th><th></th></tr>
+  {% for a in assets %}
+  <tr data-id="{{ a.id }}">
+    <td>{{ a.kind }}</td>
+    <td>{{ a.name }}</td>
+    <td>{{ a.identifier }}</td>
+    <td>{{ a.assigned_to }}</td>
+    <td>{{ a.status }}</td>
+    <td class="row-actions">
+      <a href="/assets/{{ a.id }}/edit">Edit</a>
+      <span class="danger" onclick="del({{ a.id }})">Delete</span>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="l">No matches.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
+{% block script %}
+<script>
+async function del(id) {
+  if (!confirm("Delete asset #" + id + "?")) return;
+  const res = await fetch("/api/assets/" + id, {
+    method: "DELETE",
+    headers: { "Authorization": "Bearer " + window.API_TOKEN },
+  });
+  if (res.status === 204) {
+    document.querySelector('tr[data-id="' + id + '"]').remove();
+  } else {
+    alert("Delete failed: " + res.status);
+  }
+}
+</script>
+{% endblock %}

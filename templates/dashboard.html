@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Asset Tracker{% endblock %}
+{% block body %}
+<h1>Dashboard</h1>
+<div class="cards">
+  <div class="card"><div class="n">{{ stats.total }}</div><div class="l">Total assets</div></div>
+  <div class="card"><div class="n">{{ stats.by_kind.get('laptop', 0) }}</div><div class="l">Laptops</div></div>
+  <div class="card"><div class="n">{{ stats.by_kind.get('license', 0) }}</div><div class="l">Licenses</div></div>
+</div>
+
+<h2>By status</h2>
+<div class="cards">
+  {% for status, count in stats.by_status.items() %}
+  <div class="card"><div class="n">{{ count }}</div><div class="l">{{ status }}</div></div>
+  {% else %}
+  <p class="l">No assets yet.</p>
+  {% endfor %}
+</div>
+
+<h2>Recently updated</h2>
+<table>
+  <tr><th>Kind</th><th>Name</th><th>Identifier</th><th>Assigned to</th><th>Status</th><th>Updated</th></tr>
+  {% for a in recent %}
+  <tr>
+    <td>{{ a.kind }}</td>
+    <td><a href="/assets/{{ a.id }}/edit">{{ a.name }}</a></td>
+    <td>{{ a.identifier }}</td>
+    <td>{{ a.assigned_to }}</td>
+    <td>{{ a.status }}</td>
+    <td>{{ a.updated_at }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="l">Nothing yet. <a href="/assets/new">Add an asset</a>.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
